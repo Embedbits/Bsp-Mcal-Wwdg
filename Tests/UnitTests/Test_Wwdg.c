@@ -274,7 +274,7 @@ void setUp( void )
 {
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Reset() );
 
-    utWwdg_Isr                  = NULL;
+    utWwdg_Isr                  = WWDG_NULL_PTR;
     utWwdg_CallbackCnt          = UT_WWDG_CALLS_NONE;
     utWwdg_FlagAtCallback       = UT_WWDG_REG_ZERO;
     utWwdg_CallbackRefreshState = WWDG_REQUEST_ERROR;
@@ -316,11 +316,11 @@ void Ut_Wwdg_Get_ModuleVersion_ReturnsVersion( void )
 /**
  * \brief   Wwdg_Get_DefaultConfig() fills default configuration.
  *
- * \details Reads default configuration, then calls the function with NULL.
+ * \details Reads default configuration, then calls the function with WWDG_NULL_PTR.
  *
  * \par Expected results
  * - WWDG_REQUEST_OK, timeout 30 ms, window unused, no callback, priority 0.
- * - NULL pointer: WWDG_REQUEST_ERROR.
+ * - WWDG_NULL_PTR pointer: WWDG_REQUEST_ERROR.
  */
 void Ut_Wwdg_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -333,7 +333,7 @@ void Ut_Wwdg_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_NULL( config.EarlyWakeupIsr );
     TEST_ASSERT_EQUAL_UINT32( UT_WWDG_DEFAULT_IRQ_PRIO, config.IrqPriority );
 
-    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_DefaultConfig( WWDG_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
@@ -351,7 +351,7 @@ void Ut_Wwdg_Get_DefaultConfig_ReturnsDefaults( void )
  */
 void Ut_Wwdg_Init_TimeoutOnly_ConfiguresPrescalerAndCounter( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -374,7 +374,7 @@ void Ut_Wwdg_Init_TimeoutOnly_ConfiguresPrescalerAndCounter( void )
  */
 void Ut_Wwdg_Init_ShortTimeout_RoundsDownToWholeTicks( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SHORT_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SHORT_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -396,7 +396,7 @@ void Ut_Wwdg_Init_ShortTimeout_RoundsDownToWholeTicks( void )
  */
 void Ut_Wwdg_Init_ShortestTimeout_OneTick( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SHORT_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SHORT_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_ONE_TICK_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -418,7 +418,7 @@ void Ut_Wwdg_Init_ShortestTimeout_OneTick( void )
  */
 void Ut_Wwdg_Init_TimeoutBelowOneTick_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SHORT_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SHORT_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_BELOW_TICK_HZ );
 
@@ -440,7 +440,7 @@ void Ut_Wwdg_Init_TimeoutBelowOneTick_ReturnsErrorWithoutAccess( void )
  */
 void Ut_Wwdg_Init_LongestTimeout_UsesLargestPrescaler( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MAX_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MAX_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -461,7 +461,7 @@ void Ut_Wwdg_Init_LongestTimeout_UsesLargestPrescaler( void )
  */
 void Ut_Wwdg_Init_TimeoutNotAchievable_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_ABOVE_MAX_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_ABOVE_MAX_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
 
@@ -483,7 +483,7 @@ void Ut_Wwdg_Init_TimeoutNotAchievable_ReturnsErrorWithoutAccess( void )
  */
 void Ut_Wwdg_Init_TimeoutJustBelowTickBoundary_RoundsDown( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_63_TICKS_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_63_TICKS_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -504,7 +504,7 @@ void Ut_Wwdg_Init_TimeoutJustBelowTickBoundary_RoundsDown( void )
  */
 void Ut_Wwdg_Init_TimeoutJustAboveTickBoundary_KeepsTick( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_64_TICKS_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_64_TICKS_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -525,7 +525,7 @@ void Ut_Wwdg_Init_TimeoutJustAboveTickBoundary_KeepsTick( void )
  */
 void Ut_Wwdg_Init_ZeroTimeout_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( WWDG_TIME_UNUSED, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( WWDG_TIME_UNUSED, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
 
@@ -548,7 +548,7 @@ void Ut_Wwdg_Init_ZeroTimeout_ReturnsErrorWithoutAccess( void )
  */
 void Ut_Wwdg_Init_ReferenceManualExample_Prescaler8Counter63( void )
 {
-    wwdg_Config_t  config  = UtWwdg_Get_Config( UT_WWDG_RM_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t  config  = UtWwdg_Get_Config( UT_WWDG_RM_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
     wwdg_Time_us_t timeout = UT_WWDG_TIME_UNTOUCHED;
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_48M_HZ, WWDG_FUNCTION_INACTIVE );
@@ -597,7 +597,7 @@ void Ut_Wwdg_Init_FastBusClock_SelectsHigherPrescaler( void )
  */
 void Ut_Wwdg_Init_SlowBusClock_UsesSmallestPrescaler( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SLOW_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_SLOW_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_1M_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -621,7 +621,7 @@ void Ut_Wwdg_Init_SlowBusClock_UsesSmallestPrescaler( void )
  */
 void Ut_Wwdg_Init_Window_StartsWithOpenWindowAndWritesWindowLast( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Set_ModelActive( UtWwdg_HwModel_StartWindow ) );
 
@@ -647,7 +647,7 @@ void Ut_Wwdg_Init_Window_StartsWithOpenWindowAndWritesWindowLast( void )
  */
 void Ut_Wwdg_Init_WindowEqualToTimeout_Accepted( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_INACTIVE );
 
@@ -668,7 +668,7 @@ void Ut_Wwdg_Init_WindowEqualToTimeout_Accepted( void )
  */
 void Ut_Wwdg_Init_WindowLongerThanTimeout_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS + UT_WWDG_ONE_MS, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS + UT_WWDG_ONE_MS, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
 
@@ -690,7 +690,7 @@ void Ut_Wwdg_Init_WindowLongerThanTimeout_ReturnsErrorWithoutAccess( void )
  */
 void Ut_Wwdg_Init_WindowLongerThanTimeoutSameTicks_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_LONG_TIMEOUT_MS, UT_WWDG_LONG_WINDOW_MS, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_LONG_TIMEOUT_MS, UT_WWDG_LONG_WINDOW_MS, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
 
@@ -712,7 +712,7 @@ void Ut_Wwdg_Init_WindowLongerThanTimeoutSameTicks_ReturnsErrorWithoutAccess( vo
  */
 void Ut_Wwdg_Init_WindowBelowOneTick_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_LONG_TIMEOUT_MS, UT_WWDG_SHORT_TIMEOUT_MS, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_LONG_TIMEOUT_MS, UT_WWDG_SHORT_TIMEOUT_MS, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
 
@@ -830,7 +830,7 @@ void Ut_Wwdg_Init_IrqPriorityRefused_ReturnsErrorNotStarted( void )
  */
 void Ut_Wwdg_Init_IrqDeactivationRefused_ReturnsErrorNotStarted( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
     Rcc_Set_PeriphActive_ExpectAndReturn( RCC_PERIPH_WWDG, RCC_REQUEST_OK );
@@ -891,9 +891,9 @@ void Ut_Wwdg_Init_IrqActivationRefused_ReturnsErrorAndDeinitializes( void )
  */
 void Ut_Wwdg_Init_RccFrequencyError_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
-    Rcc_Get_PeriphClk_ExpectAndReturn( RCC_PERIPH_WWDG, NULL, RCC_REQUEST_ERROR );
+    Rcc_Get_PeriphClk_ExpectAndReturn( RCC_PERIPH_WWDG, WWDG_NULL_PTR, RCC_REQUEST_ERROR );
     Rcc_Get_PeriphClk_IgnoreArg_periphClk();
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Init( &config ) );
@@ -913,7 +913,7 @@ void Ut_Wwdg_Init_RccFrequencyError_ReturnsErrorWithoutAccess( void )
  */
 void Ut_Wwdg_Init_ZeroFrequency_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_ZERO_HZ );
 
@@ -934,7 +934,7 @@ void Ut_Wwdg_Init_ZeroFrequency_ReturnsErrorWithoutAccess( void )
  */
 void Ut_Wwdg_Init_ClockActivationRefused_ReturnsErrorWithoutAccess( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
     Rcc_Set_PeriphActive_ExpectAndReturn( RCC_PERIPH_WWDG, RCC_REQUEST_ERROR );
@@ -948,16 +948,16 @@ void Ut_Wwdg_Init_ClockActivationRefused_ReturnsErrorWithoutAccess( void )
 
 
 /**
- * \brief   Wwdg_Init() rejects NULL configuration.
+ * \brief   Wwdg_Init() rejects WWDG_NULL_PTR configuration.
  *
- * \details Calls Wwdg_Init() with NULL pointer.
+ * \details Calls Wwdg_Init() with WWDG_NULL_PTR pointer.
  *
  * \par Expected results
  * - WWDG_REQUEST_ERROR, RCC, NVIC and registers not touched.
  */
 void Ut_Wwdg_Init_NullConfig_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Init( NULL ) );
+    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Init( WWDG_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( UT_WWDG_REG_ZERO, WWDG->CR );
     TEST_ASSERT_EQUAL_HEX32( UT_WWDG_REG_ZERO, WWDG->CFR );
@@ -976,7 +976,7 @@ void Ut_Wwdg_Init_NullConfig_ReturnsError( void )
  */
 void Ut_Wwdg_Init_ConfigReadBackMismatch_ReturnsErrorNotStarted( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Set_ModelActive( UtWwdg_HwModel_CfgNotKept ) );
 
@@ -998,7 +998,7 @@ void Ut_Wwdg_Init_ConfigReadBackMismatch_ReturnsErrorNotStarted( void )
  */
 void Ut_Wwdg_Init_StartNotConfirmed_ReturnsError( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Set_ModelActive( UtWwdg_HwModel_StartNotKept ) );
 
@@ -1019,7 +1019,7 @@ void Ut_Wwdg_Init_StartNotConfirmed_ReturnsError( void )
  */
 void Ut_Wwdg_Init_CounterNotLoaded_ReturnsError( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Set_ModelActive( UtWwdg_HwModel_CounterNotKept ) );
 
@@ -1040,7 +1040,7 @@ void Ut_Wwdg_Init_CounterNotLoaded_ReturnsError( void )
  */
 void Ut_Wwdg_Init_WindowReadBackMismatch_ReturnsError( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Set_ModelActive( UtWwdg_HwModel_WindowNotKept ) );
 
@@ -1063,7 +1063,7 @@ void Ut_Wwdg_Init_WindowReadBackMismatch_ReturnsError( void )
  */
 void Ut_Wwdg_Init_AlreadyRunning_TakesOver( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     WWDG->CR  = WWDG_CR_WDGA | WWDG_CR_T;
     WWDG->CFR = WWDG_CFR_W;
@@ -1091,7 +1091,7 @@ void Ut_Wwdg_Init_SecondInit_ReplacesConfiguration( void )
 {
     wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, UtWwdg_EarlyWakeupCallback );
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_ACTIVE );
 
@@ -1119,9 +1119,9 @@ void Ut_Wwdg_Init_SecondInit_ReplacesConfiguration( void )
  */
 void Ut_Wwdg_Init_InvalidConfigAfterInit_KeepsRunningConfiguration( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_ABOVE_MAX_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_ABOVE_MAX_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     UtWwdg_Expect_PclkFreq( UT_WWDG_PCLK_HZ );
 
@@ -1152,7 +1152,7 @@ void Ut_Wwdg_Init_WithoutCallbackAfterCallback_KeepsEnableBitAndDeactivatesInter
     wwdg_Time_us_t earlyWakeup = UT_WWDG_TICK_DIV_8_US;
 
     UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, UtWwdg_EarlyWakeupCallback );
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_BITS_HIGH( WWDG_CFR_EWI, WWDG->CFR );
 
@@ -1210,7 +1210,7 @@ void Ut_Wwdg_Deinit_AfterInit_DisablesInterruptAndAutoRefreshOnly( void )
  */
 void Ut_Wwdg_Deinit_NvicError_ReturnsError( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     Nvic_Set_PeriphIrq_Inactive_ExpectAndReturn( NVIC_PERIPH_IRQ_WWDG, NVIC_REQUEST_ERROR );
 
@@ -1234,7 +1234,7 @@ void Ut_Wwdg_Deinit_NvicError_ReturnsError( void )
  */
 void Ut_Wwdg_Task_NoWindow_RefreshesCounter( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_RUNNING_COUNTER;
 
@@ -1254,7 +1254,7 @@ void Ut_Wwdg_Task_NoWindow_RefreshesCounter( void )
  */
 void Ut_Wwdg_Task_WindowUsed_DoesNotRefresh( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_RUNNING_COUNTER;
 
@@ -1274,7 +1274,7 @@ void Ut_Wwdg_Task_WindowUsed_DoesNotRefresh( void )
  */
 void Ut_Wwdg_Task_WindowEqualToTimeout_DoesNotRefresh( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_RUNNING_COUNTER;
 
@@ -1314,7 +1314,7 @@ void Ut_Wwdg_Task_BeforeInit_DoesNothing( void )
  */
 void Ut_Wwdg_Set_Refresh_AfterInit_ReloadsCounter( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_RUNNING_COUNTER;
 
@@ -1334,7 +1334,7 @@ void Ut_Wwdg_Set_Refresh_AfterInit_ReloadsCounter( void )
  */
 void Ut_Wwdg_Set_Refresh_WithWindow_ReloadsCounter( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_RUNNING_COUNTER;
 
@@ -1374,7 +1374,7 @@ void Ut_Wwdg_Set_Refresh_BeforeInit_ReturnsErrorWithoutAccess( void )
  */
 void Ut_Wwdg_Set_Refresh_AfterFailedStart_DoesNotActivateWatchdog( void )
 {
-    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Set_ModelActive( UtWwdg_HwModel_StartNotKept ) );
 
@@ -1401,7 +1401,7 @@ void Ut_Wwdg_Get_State_AfterInit_Active( void )
 {
     wwdg_FunctionState_t state = WWDG_FUNCTION_INACTIVE;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Get_State( &state ) );
     TEST_ASSERT_EQUAL( WWDG_FUNCTION_ACTIVE, state );
@@ -1420,7 +1420,7 @@ void Ut_Wwdg_Get_State_AfterDeinit_Active( void )
 {
     wwdg_FunctionState_t state = WWDG_FUNCTION_INACTIVE;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     Nvic_Set_PeriphIrq_Inactive_ExpectAndReturn( NVIC_PERIPH_IRQ_WWDG, NVIC_REQUEST_OK );
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Deinit() );
@@ -1441,7 +1441,7 @@ void Ut_Wwdg_Get_State_AfterDeinit_Active( void )
  */
 void Ut_Wwdg_Get_State_StartNotConfirmed_ReportsInactive( void )
 {
-    wwdg_Config_t        config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    wwdg_Config_t        config = UtWwdg_Get_Config( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
     wwdg_FunctionState_t state  = WWDG_FUNCTION_ACTIVE;
 
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Set_ModelActive( UtWwdg_HwModel_StartNotKept ) );
@@ -1476,18 +1476,18 @@ void Ut_Wwdg_Get_State_BeforeInit_ReturnsError( void )
 
 
 /**
- * \brief   Wwdg_Get_State() rejects NULL pointer.
+ * \brief   Wwdg_Get_State() rejects WWDG_NULL_PTR pointer.
  *
- * \details Initializes the module, then calls the function with NULL.
+ * \details Initializes the module, then calls the function with WWDG_NULL_PTR.
  *
  * \par Expected results
  * - WWDG_REQUEST_ERROR, RCC not called.
  */
 void Ut_Wwdg_Get_State_NullPointer_ReturnsError( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
-    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_State( NULL ) );
+    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_State( WWDG_NULL_PTR ) );
 }
 
 /* ============================== TIMEOUT =================================== */
@@ -1505,7 +1505,7 @@ void Ut_Wwdg_Get_Timeout_AfterInit_ReturnsAchievedTimeout( void )
 {
     wwdg_Time_us_t timeout = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Get_Timeout( &timeout ) );
     TEST_ASSERT_EQUAL_UINT32( UT_WWDG_TIMEOUT_TICKS * UT_WWDG_TICK_DIV_8_US, timeout );
@@ -1524,7 +1524,7 @@ void Ut_Wwdg_Get_Timeout_LongestTimeout_ReturnsAchievedTimeout( void )
 {
     wwdg_Time_us_t timeout = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MAX_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MAX_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Get_Timeout( &timeout ) );
     TEST_ASSERT_EQUAL_UINT32( UT_WWDG_TIMEOUT_MAX_US, timeout );
@@ -1545,7 +1545,7 @@ void Ut_Wwdg_Get_Timeout_BusClockChangedAfterInit_ReturnsTimeoutOfInitClock( voi
 {
     wwdg_Time_us_t timeout = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     Rcc_Get_PeriphClk_Stub( UtWwdg_RccPclkChangedStub );    /* Bus clock after the change */
 
@@ -1567,7 +1567,7 @@ void Ut_Wwdg_Get_Timeout_AfterDeinit_ReturnsAchievedTimeout( void )
 {
     wwdg_Time_us_t timeout = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     Nvic_Set_PeriphIrq_Inactive_ExpectAndReturn( NVIC_PERIPH_IRQ_WWDG, NVIC_REQUEST_OK );
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Deinit() );
@@ -1598,18 +1598,18 @@ void Ut_Wwdg_Get_Timeout_BeforeInit_ReturnsError( void )
 
 
 /**
- * \brief   Wwdg_Get_Timeout() rejects NULL pointer.
+ * \brief   Wwdg_Get_Timeout() rejects WWDG_NULL_PTR pointer.
  *
- * \details Initializes the module, then calls the function with NULL.
+ * \details Initializes the module, then calls the function with WWDG_NULL_PTR.
  *
  * \par Expected results
  * - WWDG_REQUEST_ERROR, RCC not called.
  */
 void Ut_Wwdg_Get_Timeout_NullPointer_ReturnsError( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
-    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_Timeout( NULL ) );
+    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_Timeout( WWDG_NULL_PTR ) );
 }
 
 /* =============================== WINDOW =================================== */
@@ -1626,7 +1626,7 @@ void Ut_Wwdg_Get_Window_AfterInit_ReturnsAchievedWindow( void )
 {
     wwdg_Time_us_t window = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Get_Window( &window ) );
     TEST_ASSERT_EQUAL_UINT32( UT_WWDG_WINDOW_TICKS * UT_WWDG_TICK_DIV_8_US, window );
@@ -1645,7 +1645,7 @@ void Ut_Wwdg_Get_Window_EqualToTimeout_ReturnsTimeout( void )
 {
     wwdg_Time_us_t window = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_TIMEOUT_MS, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Get_Window( &window ) );
     TEST_ASSERT_EQUAL_UINT32( UT_WWDG_TIMEOUT_TICKS * UT_WWDG_TICK_DIV_8_US, window );
@@ -1664,7 +1664,7 @@ void Ut_Wwdg_Get_Window_NoWindow_ReturnsUnused( void )
 {
     wwdg_Time_us_t window = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Get_Window( &window ) );
     TEST_ASSERT_EQUAL_UINT32( WWDG_TIME_UNUSED, window );
@@ -1683,7 +1683,7 @@ void Ut_Wwdg_Get_Window_BelowT6_ReturnsError( void )
 {
     wwdg_Time_us_t window = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     WWDG->CFR = UT_WWDG_TIMEBASE_DIV_8 | UT_WWDG_WINDOW_BELOW_T6;
 
@@ -1713,18 +1713,18 @@ void Ut_Wwdg_Get_Window_BeforeInit_ReturnsError( void )
 
 
 /**
- * \brief   Wwdg_Get_Window() rejects NULL pointer.
+ * \brief   Wwdg_Get_Window() rejects WWDG_NULL_PTR pointer.
  *
- * \details Initializes the module, then calls the function with NULL.
+ * \details Initializes the module, then calls the function with WWDG_NULL_PTR.
  *
  * \par Expected results
  * - WWDG_REQUEST_ERROR, RCC not called.
  */
 void Ut_Wwdg_Get_Window_NullPointer_ReturnsError( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, WWDG_NULL_PTR );
 
-    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_Window( NULL ) );
+    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_Window( WWDG_NULL_PTR ) );
 }
 
 /* ============================= EARLY WAKEUP =============================== */
@@ -1760,7 +1760,7 @@ void Ut_Wwdg_Get_EarlyWakeup_WithoutCallback_ReturnsUnused( void )
 {
     wwdg_Time_us_t earlyWakeup = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     TEST_ASSERT_EQUAL( WWDG_REQUEST_OK, Wwdg_Get_EarlyWakeup( &earlyWakeup ) );
     TEST_ASSERT_EQUAL_UINT32( WWDG_TIME_UNUSED, earlyWakeup );
@@ -1810,9 +1810,9 @@ void Ut_Wwdg_Get_EarlyWakeup_BeforeInit_ReturnsError( void )
 
 
 /**
- * \brief   Wwdg_Get_EarlyWakeup() rejects NULL pointer.
+ * \brief   Wwdg_Get_EarlyWakeup() rejects WWDG_NULL_PTR pointer.
  *
- * \details Initializes the module, then calls the function with NULL.
+ * \details Initializes the module, then calls the function with WWDG_NULL_PTR.
  *
  * \par Expected results
  * - WWDG_REQUEST_ERROR, RCC not called.
@@ -1821,7 +1821,7 @@ void Ut_Wwdg_Get_EarlyWakeup_NullPointer_ReturnsError( void )
 {
     UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, UtWwdg_EarlyWakeupCallback );
 
-    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_EarlyWakeup( NULL ) );
+    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_EarlyWakeup( WWDG_NULL_PTR ) );
 }
 
 /* ============================ REMAINING TIME ============================== */
@@ -1838,7 +1838,7 @@ void Ut_Wwdg_Get_RemainingTime_CounterRunning_ReturnsTimeToReset( void )
 {
     wwdg_Time_us_t remainingTime = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_RUNNING_COUNTER;
 
@@ -1862,7 +1862,7 @@ void Ut_Wwdg_Get_RemainingTime_CounterAtWindow_EqualsWindow( void )
     wwdg_Time_us_t remainingTime = UT_WWDG_TIME_UNTOUCHED;
     wwdg_Time_us_t window        = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, UT_WWDG_WINDOW_MS, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_WINDOW_REG;
 
@@ -1885,7 +1885,7 @@ void Ut_Wwdg_Get_RemainingTime_CounterBelowT6_ReturnsZero( void )
 {
     wwdg_Time_us_t remainingTime = UT_WWDG_TIME_UNTOUCHED;
 
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
     WWDG->CR = WWDG_CR_WDGA | UT_WWDG_COUNTER_BELOW_T6;
 
@@ -1915,18 +1915,18 @@ void Ut_Wwdg_Get_RemainingTime_BeforeInit_ReturnsError( void )
 
 
 /**
- * \brief   Wwdg_Get_RemainingTime() rejects NULL pointer.
+ * \brief   Wwdg_Get_RemainingTime() rejects WWDG_NULL_PTR pointer.
  *
- * \details Initializes the module, then calls the function with NULL.
+ * \details Initializes the module, then calls the function with WWDG_NULL_PTR.
  *
  * \par Expected results
  * - WWDG_REQUEST_ERROR, RCC not called.
  */
 void Ut_Wwdg_Get_RemainingTime_NullPointer_ReturnsError( void )
 {
-    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, NULL );
+    UtWwdg_Init_Running( UT_WWDG_TIMEOUT_MS, WWDG_TIME_UNUSED, WWDG_NULL_PTR );
 
-    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_RemainingTime( NULL ) );
+    TEST_ASSERT_EQUAL( WWDG_REQUEST_ERROR, Wwdg_Get_RemainingTime( WWDG_NULL_PTR ) );
 }
 
 /* ============================ GETTER SIDE EFFECTS ========================= */
@@ -2315,7 +2315,7 @@ static void UtWwdg_Expect_PclkFreq( rcc_FreqHz_t pclk )
     {
         utWwdg_PclkRet[ utWwdg_PclkSlot ] = pclk;
 
-        Rcc_Get_PeriphClk_ExpectAndReturn( RCC_PERIPH_WWDG, NULL, RCC_REQUEST_OK );
+        Rcc_Get_PeriphClk_ExpectAndReturn( RCC_PERIPH_WWDG, WWDG_NULL_PTR, RCC_REQUEST_OK );
         Rcc_Get_PeriphClk_IgnoreArg_periphClk();
         Rcc_Get_PeriphClk_ReturnThruPtr_periphClk( &utWwdg_PclkRet[ utWwdg_PclkSlot ] );
 
@@ -2377,7 +2377,7 @@ static void UtWwdg_Init_Running( wwdg_Time_ms_t timeout, wwdg_Time_ms_t window, 
 {
     wwdg_Config_t config = UtWwdg_Get_Config( timeout, window, isr );
 
-    if( NULL != isr )
+    if( WWDG_NULL_PTR != isr )
     {
         UtWwdg_Expect_Init( UT_WWDG_PCLK_HZ, WWDG_FUNCTION_ACTIVE );
     }
