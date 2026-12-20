@@ -312,7 +312,7 @@ wwdg_ModuleVersion_t Wwdg_Get_ModuleVersion( void )
  *        mismatch of the read-back) deinitializes the module (\ref Wwdg_Deinit) and
  *        returns \ref WWDG_REQUEST_ERROR - the watchdog may already be running then.
  *
- * \param wwdgConfig [in]: Pointer to WWDG configuration, see \ref wwdg_Config_t. Must not be NULL.
+ * \param wwdgConfig [in]: Pointer to WWDG configuration, see \ref wwdg_Config_t. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -418,7 +418,7 @@ void Wwdg_Task( void )
  * Default configuration: timeout 30 ms, window unused, early wakeup interrupt
  * disabled, interrupt priority 0.
  *
- * \param wwdgConfig [out]: Pointer to store default configuration. Must not be NULL.
+ * \param wwdgConfig [out]: Pointer to store default configuration. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -458,7 +458,7 @@ wwdg_RequestState_t Wwdg_Get_DefaultConfig( wwdg_Config_t * const wwdgConfig )
  *        otherwise \ref WWDG_REQUEST_ERROR and the state is not changed.
  *
  * \param wwdgState [out]: Pointer to store watchdog state, \ref WWDG_FUNCTION_ACTIVE
- *                         if the watchdog is running. Must not be NULL.
+ *                         if the watchdog is running. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -501,7 +501,7 @@ wwdg_RequestState_t Wwdg_Get_State( wwdg_FunctionState_t * const wwdgState )
  * \pre   Module shall be initialized by \ref Wwdg_Init (also after \ref Wwdg_Deinit);
  *        otherwise \ref WWDG_REQUEST_ERROR.
  *
- * \param timeout [out]: Pointer to store timeout in us. Must not be NULL.
+ * \param timeout [out]: Pointer to store timeout in us. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -548,7 +548,7 @@ wwdg_RequestState_t Wwdg_Get_Timeout( wwdg_Time_us_t * const timeout )
  * \pre   Module shall be initialized by \ref Wwdg_Init (also after \ref Wwdg_Deinit);
  *        otherwise \ref WWDG_REQUEST_ERROR.
  *
- * \param window [out]: Pointer to store window in us or \ref WWDG_TIME_UNUSED. Must not be NULL.
+ * \param window [out]: Pointer to store window in us or \ref WWDG_TIME_UNUSED. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -609,7 +609,7 @@ wwdg_RequestState_t Wwdg_Get_Window( wwdg_Time_us_t * const window )
  * \pre   Module shall be initialized by \ref Wwdg_Init (also after \ref Wwdg_Deinit);
  *        otherwise \ref WWDG_REQUEST_ERROR.
  *
- * \param earlyWakeup [out]: Pointer to store time in us or \ref WWDG_TIME_UNUSED. Must not be NULL.
+ * \param earlyWakeup [out]: Pointer to store time in us or \ref WWDG_TIME_UNUSED. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -664,7 +664,7 @@ wwdg_RequestState_t Wwdg_Get_EarlyWakeup( wwdg_Time_us_t * const earlyWakeup )
  * \pre   Module shall be initialized by \ref Wwdg_Init (also after \ref Wwdg_Deinit);
  *        otherwise \ref WWDG_REQUEST_ERROR.
  *
- * \param remainingTime [out]: Pointer to store the time in us. Must not be NULL.
+ * \param remainingTime [out]: Pointer to store the time in us. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -749,7 +749,7 @@ wwdg_RequestState_t Wwdg_Set_Refresh( void )
 /**
  * \brief Returns WWDG kernel clock (APB clock) frequency from RCC module.
  *
- * \param pclk [out]: Pointer to store the frequency in Hz. Must not be NULL.
+ * \param pclk [out]: Pointer to store the frequency in Hz. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if the frequency
  *         is available and non-zero. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -788,8 +788,8 @@ static wwdg_RequestState_t Wwdg_Get_PclkFreq( rcc_FreqHz_t * const pclk )
  * is the one of the initialization (the module has to be initialized again after a change
  * of the bus clock).
  *
- * \param divider [out]: Pointer to store the prescaler divider. Must not be NULL.
- * \param pclk    [out]: Pointer to store the APB frequency in Hz. Must not be NULL.
+ * \param divider [out]: Pointer to store the prescaler divider. Must not be WWDG_NULL_PTR.
+ * \param pclk    [out]: Pointer to store the APB frequency in Hz. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if the module is
  *         initialized and both values are available. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -841,7 +841,7 @@ static wwdg_RequestState_t Wwdg_Get_Timebase( wwdg_Divider_t * const divider, rc
  * \param time    [in]: Required time in ms
  * \param pclk    [in]: APB frequency in Hz, must be non-zero
  * \param divider [in]: Prescaler divider value, must be non-zero
- * \param ticks  [out]: Pointer to store number of ticks (rounded down). Must not be NULL.
+ * \param ticks  [out]: Pointer to store number of ticks (rounded down). Must not be WWDG_NULL_PTR.
  *
  * \return Returns \ref WWDG_REQUEST_OK if the number of ticks is in range
  *         \ref WWDG_TICKS_MIN - \ref WWDG_TICKS_MAX. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -886,8 +886,8 @@ static wwdg_RequestState_t Wwdg_Calc_Ticks( wwdg_Time_ms_t time,
  *
  * \param timeout  [in]: Required timeout in ms, must be non-zero
  * \param pclk     [in]: APB frequency in Hz
- * \param prescId [out]: Pointer to store prescaler identification. Must not be NULL.
- * \param ticks   [out]: Pointer to store number of timeout ticks. Must not be NULL.
+ * \param prescId [out]: Pointer to store prescaler identification. Must not be WWDG_NULL_PTR.
+ * \param ticks   [out]: Pointer to store number of timeout ticks. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if timeout
  *         is achievable. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -938,7 +938,7 @@ static wwdg_RequestState_t Wwdg_Calc_Prescaler( wwdg_Time_ms_t timeout,
  * \param pclk         [in]: APB frequency in Hz
  * \param prescId      [in]: Selected prescaler, value from \ref wwdg_Prescaler_t
  * \param timeoutTicks [in]: Number of timeout ticks
- * \param ticks       [out]: Pointer to store number of window ticks. Must not be NULL.
+ * \param ticks       [out]: Pointer to store number of window ticks. Must not be WWDG_NULL_PTR.
  *
  * \return Returns \ref WWDG_REQUEST_OK if the window is achievable (at least one tick) and
  *         not longer than the timeout. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -986,7 +986,7 @@ static wwdg_RequestState_t Wwdg_Calc_WindowTicks( wwdg_Time_ms_t window,
  * \param ticks   [in]: Number of ticks
  * \param divider [in]: Prescaler divider value
  * \param pclk    [in]: APB frequency in Hz, must be non-zero
- * \param time   [out]: Pointer to store the time in us (rounded down). Must not be NULL.
+ * \param time   [out]: Pointer to store the time in us (rounded down). Must not be WWDG_NULL_PTR.
  *
  * \return Returns \ref WWDG_REQUEST_OK if the time fits to the type. Otherwise returns \ref WWDG_REQUEST_ERROR.
  */
@@ -1026,8 +1026,8 @@ static wwdg_RequestState_t Wwdg_Calc_Time( wwdg_Ticks_t ticks,
 /**
  * \brief Converts and validates the configuration, no register is touched.
  *
- * \param wwdgConfig  [in]: Pointer to WWDG configuration. Must not be NULL.
- * \param calcConfig [out]: Pointer to store the values of the hardware. Must not be NULL.
+ * \param wwdgConfig  [in]: Pointer to WWDG configuration. Must not be WWDG_NULL_PTR.
+ * \param calcConfig [out]: Pointer to store the values of the hardware. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if the configuration is
  *         valid and achievable. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -1105,8 +1105,8 @@ static wwdg_RequestState_t Wwdg_Calc_Config( const wwdg_Config_t * const wwdgCon
 /**
  * \brief Applies the validated configuration: clock, interrupt, registers.
  *
- * \param wwdgConfig  [in]: Pointer to WWDG configuration. Must not be NULL.
- * \param calcConfig  [in]: Pointer to the values of the hardware. Must not be NULL.
+ * \param wwdgConfig  [in]: Pointer to WWDG configuration. Must not be WWDG_NULL_PTR.
+ * \param calcConfig  [in]: Pointer to the values of the hardware. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if the watchdog runs with the
  *         required configuration. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -1218,7 +1218,7 @@ static wwdg_RequestState_t Wwdg_Set_Watchdog( const wwdg_Config_t * const wwdgCo
  * is already running. The reload value and the APB clock frequency are stored from the
  * start on (the refresh needs the reload value).
  *
- * \param calcConfig [in]: Pointer to the values of the hardware. Must not be NULL.
+ * \param calcConfig [in]: Pointer to the values of the hardware. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if all register values were
  *         read back. Otherwise returns \ref WWDG_REQUEST_ERROR.
@@ -1276,7 +1276,7 @@ static wwdg_RequestState_t Wwdg_Set_Registers( const wwdg_CalcConfig_t * const c
 /**
  * \brief Configures early wakeup interrupt in NVIC module (the interrupt is not activated).
  *
- * \param wwdgConfig [in]: Pointer to WWDG configuration. Must not be NULL.
+ * \param wwdgConfig [in]: Pointer to WWDG configuration. Must not be WWDG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref WWDG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref WWDG_REQUEST_ERROR.
